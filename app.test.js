@@ -4,9 +4,13 @@ const app = require("./app");
 
 test("GET /hello greets by name", async () => {
   const server = app.listen(0);
-  const { port } = server.address();
-  const res = await fetch(`http://localhost:${port}/hello?name=Rave`);
-  const body = await res.json();
-  server.close();
-  assert.strictEqual(body.message, "hello Rave");
+  try {
+    const { port } = server.address();
+    const res = await fetch(`http://localhost:${port}/hello?name=Rave`);
+    assert.strictEqual(res.status, 200);
+    const body = await res.json();
+    assert.strictEqual(body.message, "hello Rave");
+  } finally {
+    server.close();
+  }
 });
